@@ -1,0 +1,34 @@
+# titkok
+.env
+.env.*
+!.env.example
+
+# függőségek
+node_modules/
+
+# Expo / build
+.expo/
+dist/
+web-build/
+android/
+ios/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# egyéb
+.DS_Store
+*.log
+
+# Expo sablonból
+expo-env.d.ts
+.kotlin/
+*.orig.*
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+.metro-health-check*
+*.tsbuildinfo
