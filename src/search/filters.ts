@@ -1,3 +1,4 @@
+import { isHelicopter } from '../data/aircraftIcon';
 import type { Plane } from '../data/types';
 import { isMilitary } from '../map/planeColor';
 import { airlineCode, airlineName, countryOfHex, manufacturerOf } from './lookups';
@@ -15,7 +16,7 @@ export type Facet = { value: string; label: string; count: number };
 type Key = 'military' | 'heli' | 'airline' | 'maker' | 'type' | 'country';
 
 const MAX_FACETS = 50;
-const isHeli = (p: Plane) => p.category?.toUpperCase() === 'A7';
+const isHeli = isHelicopter;
 
 function test(p: Plane, f: Filters, skip?: Key): boolean {
   if (skip !== 'military' && f.military && !isMilitary(p)) return false;

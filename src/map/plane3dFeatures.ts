@@ -1,5 +1,5 @@
 import { distanceKm } from '../airport/geo';
-import { ICON_SIZE_DP, iconFor, type IconKey } from '../data/aircraftIcon';
+import { ICON_SIZE_DP, planeIconKey, type IconKey } from '../data/aircraftIcon';
 import { posAt } from '../data/deadReckoning';
 import { isEmergency } from '../data/emergency';
 import type { Plane } from '../data/types';
@@ -77,7 +77,7 @@ export function buildPlane3D(
     if (isNotAircraft(p)) continue;
     if (o.within && p.hex !== o.keep && distanceKm(p, o.within) > o.within.km) continue;
     if (o.filter && p.hex !== o.keep && !o.filter(p)) continue;
-    const key = iconFor(p.type, p.category);
+    const key = planeIconKey(p);
     const shape = SHAPES[key];
     const pos = posAt(p, nowMs);
     const mpp = metersPerPx(pos.lat, o.zoom);

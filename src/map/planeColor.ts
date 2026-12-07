@@ -1,3 +1,4 @@
+import { isHelicopter } from '../data/aircraftIcon';
 import type { Role } from '../airport/classify';
 import { alertInfo } from '../data/alertDb';
 import { isEmergency } from '../data/emergency';
@@ -54,6 +55,6 @@ export function planeColor(p: Plane, role?: Role | null, colors: PlaneColors = D
   if (isEmergency(p.squawk)) return 'red';
   if (isMilitary(p)) return colors.mil;
   if (role && isAirliner(p)) return role === 'arr' ? colors.arr : colors.dep;
-  if (p.category?.toUpperCase() === 'A7') return colors.heli;
+  if (isHelicopter(p)) return colors.heli;
   return colors.normal;
 }

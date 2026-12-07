@@ -15,6 +15,8 @@ export function IntroVideo({ onDone }: Props) {
   const opacity = useRef(new Animated.Value(1)).current;
   const closing = useRef(false);
   const [ready, setReady] = useState(false);
+  // Az elhalványulás alatt a réteg már átengedi az érintést: a vége (onDone) JS-re vár, ami induláskor foglalt lehet.
+  const [leaving, setLeaving] = useState(false);
 
   const player = useVideoPlayer(SOURCE, (p) => {
     p.muted = true;
@@ -25,6 +27,7 @@ export function IntroVideo({ onDone }: Props) {
     (fade = true) => {
       if (closing.current) return;
       closing.current = true;
+      setLeaving(true);
       if (!fade) return onDone();
       Animated.timing(opacity, { toValue: 0, duration: FADE_MS, useNativeDriver: true }).start(() => onDone());
     },
@@ -54,7 +57,11 @@ export function IntroVideo({ onDone }: Props) {
   });
 
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, styles.bg, { opacity }]}>
+    <Animated.View
+      testID="intro-overlay"
+      pointerEvents={leaving ? 'none' : 'auto'}
+      style={[StyleSheet.absoluteFill, styles.bg, { opacity }]}
+    >
       <Pressable
         style={StyleSheet.absoluteFill}
         onPress={() => close()}

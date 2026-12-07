@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import type { Airport } from '../config/airports';
 import { findAnyAirport, WORLD_AIRPORTS } from '../config/worldAirports';
 import { useTheme } from '../theme/ThemeProvider';
-import { buildAirportFeatures, buildSelectedFeature } from './airportFeatures';
+import { airportCell, airportsAround, buildAirportFeatures, buildSelectedFeature, indexAirports } from './airportFeatures';
 
 const IMAGES = {
   'airport-tower': require('../../assets/airports/tower.png'),
@@ -15,9 +15,12 @@ const IMAGES = {
 /** Ettől a nagyítástól látszik az adott típus (a jóváhagyott terv szerint). */
 const MINZOOM = { large: 3, medium: 7, small: 9, heliport: 11 } as const;
 
-/** Az összes reptér egyszer épül fel (kb. 71 000 pont), nem minden rendereléskor. */
-let allFeatures: ReturnType<typeof buildAirportFeatures> | null = null;
-const getAll = () => (allFeatures ??= buildAirportFeatures(WORLD_AIRPORTS));
+/**
+ * A 71 000 reptér egyszerre túl nagy a térképnek (kb. 10 MB GeoJSON, induláskor másodpercekre lefoglalta a JS-szálat):
+ * a nagyok mindig, a többi csak a látott környékről megy át. Az index egyszer épül fel.
+ */
+let index: ReturnType<typeof indexAirports> | null = null;
+const getIndex = () => (index ??= indexAirports(WORLD_AIRPORTS));
 
 const LABEL_LAYOUT = {
   'text-field': ['get', 'label'] as ['get', string],
@@ -30,14 +33,21 @@ const LABEL_LAYOUT = {
 
 /** Repterek a térképen; koppintásra visszaadja a repteret. A gépek ALÁ kell tenni. */
 export function AirportLayer({
+  center,
   selected,
   onSelect,
 }: {
+  /** A térkép közepe: ennek a környékéről kerülnek a térképre a kisebb repterek. */
+  center: { lat: number; lon: number };
   selected: Airport | null;
   /** A koppintás helyével: a hívó eldöntheti, hogy egy mellette álló földi gép közelebb volt-e. */
   onSelect: (a: Airport, tap: { lat: number; lon: number }) => void;
 }) {
-  const all = useMemo(getAll, []);
+  const cell = airportCell(center.lat, center.lon);
+  const all = useMemo(
+    () => buildAirportFeatures(airportsAround(getIndex(), { lat: cell.lat, lon: cell.lon })),
+    [cell.lat, cell.lon],
+  );
   const sel = useMemo(() => buildSelectedFeature(selected), [selected]);
   const { theme } = useTheme();
   const labelPaint = useMemo(

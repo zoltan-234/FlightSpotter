@@ -6,7 +6,7 @@
 
 **Élő repülőradar a zsebedben – a környék gépei a térképen, reptéri menetrenddel és időjárással.**
 
-[![Verzió](https://img.shields.io/badge/verzió-1.0.0-3B82F6?style=for-the-badge)](https://github.com/zoltan-234/FlightSpotter/releases/latest)
+[![Verzió](https://img.shields.io/badge/verzió-1.0.1-3B82F6?style=for-the-badge)](https://github.com/zoltan-234/FlightSpotter/releases/latest)
 [![Android](https://img.shields.io/badge/Android-APK-34D399?style=for-the-badge&logo=android&logoColor=white)](https://github.com/zoltan-234/FlightSpotter/releases/latest/download/FlightSpotter.apk)
 [![Licenc](https://img.shields.io/badge/licenc-PolyForm%20Noncommercial-F59E0B?style=for-the-badge)](LICENSE)
 

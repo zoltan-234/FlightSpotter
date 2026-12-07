@@ -100,7 +100,7 @@ export function PlaneSheet(props: {
     Animated.spring(y, { toValue: target, useNativeDriver: true, bounciness: 4, speed: 14 }).start();
   }, [target, y]);
 
-  // Húzás a fogantyún: le → bezár (követés közben a csíkra megy), fel vagy koppintás a csíkon → kinyit.
+  // Húzás a fogantyún vagy a fejlécen: le → csíkká csukja, fel vagy koppintás a csíkon → kinyit.
   const stateRef = useRef({ expanded, collapsedY, onEvent });
   stateRef.current = { expanded, collapsedY, onEvent };
   const pan = useMemo(
@@ -157,8 +157,7 @@ export function PlaneSheet(props: {
         style={styles.grip}
         accessible
         accessibilityRole="adjustable"
-        // Követés nélkül az aktiválás bezárja a lapot, követéskor csíkká csukja: a felirat ezt mondja.
-        accessibilityLabel={expanded ? (following ? 'Adatlap lecsukása' : 'Adatlap bezárása lehúzással') : `Adatlap kinyitása: ${peekLine}`}
+        accessibilityLabel={expanded ? 'Adatlap lecsukása' : `Adatlap kinyitása: ${peekLine}`}
         accessibilityActions={[{ name: 'activate' }]}
         onAccessibilityAction={() => onEvent(expanded ? 'dragDown' : 'peekTap')}
       >
@@ -169,15 +168,17 @@ export function PlaneSheet(props: {
             <Text style={styles.peekText} numberOfLines={1}>
               {peekLine}
             </Text>
-            <Pressable
-              onPress={() => onEvent('followEnd')}
-              accessibilityRole="button"
-              accessibilityLabel="Követés vége"
-              style={({ pressed }) => [styles.followEnd, pressed && styles.pressed]}
-            >
-              {/* Keskeny telefonon is férjen ki a magasság: a felirat rövid, a képernyőolvasónak teljes. */}
-              <Text style={styles.followEndText}>Vége</Text>
-            </Pressable>
+            {following && (
+              <Pressable
+                onPress={() => onEvent('followEnd')}
+                accessibilityRole="button"
+                accessibilityLabel="Követés vége"
+                style={({ pressed }) => [styles.followEnd, pressed && styles.pressed]}
+              >
+                {/* Keskeny telefonon is férjen ki a magasság: a felirat rövid, a képernyőolvasónak teljes. */}
+                <Text style={styles.followEndText}>Vége</Text>
+              </Pressable>
+            )}
             <Pressable
               onPress={props.onClose}
               accessibilityRole="button"
@@ -190,15 +191,9 @@ export function PlaneSheet(props: {
         )}
       </View>
 
-      <ScrollView
-        contentContainerStyle={styles.content}
-        scrollEnabled={expanded}
-        // Lecsukva csak a sáv látszik; a tartalom ne lógjon ki a navigációs sáv mögött.
-        style={!expanded && styles.hidden}
-        pointerEvents={expanded ? 'auto' : 'none'}
-        importantForAccessibility={expanded ? 'auto' : 'no-hide-descendants'}
-      >
-        <View style={styles.head}>
+      {/* A fejléc a görgetésen kívül: innen is lehúzható a lap. */}
+      {expanded && (
+        <View {...pan.panHandlers} testID="sheet-head" style={[styles.head, styles.headFixed]}>
           {photo ? (
             <Pressable
               onPress={() => setPhotoOpen(true)}
@@ -246,7 +241,16 @@ export function PlaneSheet(props: {
             <Text style={styles.closeText}>✕</Text>
           </Pressable>
         </View>
+      )}
 
+      <ScrollView
+        contentContainerStyle={styles.content}
+        scrollEnabled={expanded}
+        // Lecsukva csak a sáv látszik; a tartalom ne lógjon ki a navigációs sáv mögött.
+        style={!expanded && styles.hidden}
+        pointerEvents={expanded ? 'auto' : 'none'}
+        importantForAccessibility={expanded ? 'auto' : 'no-hide-descendants'}
+      >
         {selection.kind === 'stale' && (
           <View style={styles.stale} accessibilityLiveRegion="polite">
             <Text style={styles.staleText}>Nincs friss adat</Text>
@@ -353,6 +357,7 @@ const makeStyles = (t: Theme) => StyleSheet.create({
   },
   content: { paddingHorizontal: 16, paddingBottom: 72, gap: 12 },
   head: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
+  headFixed: { paddingHorizontal: 16, paddingBottom: 12 },
   photo: { width: 104, height: 70, borderRadius: 12 },
   photoEmpty: {
     backgroundColor: t.surface2,

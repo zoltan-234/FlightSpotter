@@ -32,7 +32,7 @@ export function nextSheetMode(m: SheetMode, e: SheetEvent, sheetOpen: boolean): 
     case 'peekTap':
       return { ...m, view: 'open' };
     case 'dragDown':
-      if (!following) return 'close';
+      // Lehúzva a lap csíkká csukódik (a gép kijelölve marad), hogy szabadon lehessen nézelődni a térképen.
       return { ...m, view: 'peek' };
     case 'mapTap':
       if (!sheetOpen) return 'none';

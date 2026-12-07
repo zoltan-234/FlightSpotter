@@ -1,4 +1,4 @@
-import { ICON_SIZE_DP, iconFor } from '../data/aircraftIcon';
+import { ICON_SIZE_DP, planeIconKey } from '../data/aircraftIcon';
 import { posAt } from '../data/deadReckoning';
 import { isEmergency } from '../data/emergency';
 import type { Plane } from '../data/types';
@@ -49,7 +49,7 @@ export function buildPlaneFeatures(
     if (p.onGround && p.hex !== opts.keep && !(opts.groundNear ?? []).some((a) => distanceKm(p, a) <= GROUND_NEAR_KM)) continue;
     if (opts.within && p.hex !== opts.keep && distanceKm(p, opts.within) > opts.within.km) continue;
     if (opts.filter && p.hex !== opts.keep && !opts.filter(p)) continue;
-    const key = iconFor(p.type, p.category);
+    const key = planeIconKey(p);
     const pos = posAt(p, nowMs);
     features.push({
       type: 'Feature',

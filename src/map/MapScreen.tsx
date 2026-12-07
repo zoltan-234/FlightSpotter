@@ -437,6 +437,7 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
         />
         {hasLocation && <UserLocation />}
         <AirportLayer
+          center={center}
           selected={airport}
           onSelect={(a, tap) => {
             // A torony mellett álló földi gépre koppintva a gép nyer, ha közelebb van az ujjhoz (fél ikonnyira).
