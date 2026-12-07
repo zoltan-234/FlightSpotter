@@ -106,6 +106,9 @@ export function SettingsSheet(props: {
   /** Nyomvonal a kiválasztott gép mögött. */
   trail: boolean;
   onTrailChange(next: boolean): void;
+  /** Indító videó az app indításakor (a következő indításkor érvényes). */
+  intro: boolean;
+  onIntroChange(next: boolean): void;
   planeColors: PlaneColors;
   onPlaneColorsChange(next: PlaneColors): void;
 }) {
@@ -416,6 +419,11 @@ export function SettingsSheet(props: {
               <View style={styles.card}>
                 <SwitchRow label="Nyomvonal a kiválasztott gép mögött" value={props.trail} onChange={props.onTrailChange} />
                 <Text style={styles.note}>A gép megtett útja az elmúlt percekből, borostyán vonallal</Text>
+              </View>
+
+              <View style={styles.card}>
+                <SwitchRow label="Indító videó" value={props.intro} onChange={props.onIntroChange} />
+                <Text style={styles.note}>A következő indításkor érvényes</Text>
               </View>
 
               <Text style={styles.section}>Adatok</Text>

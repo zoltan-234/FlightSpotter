@@ -14,6 +14,7 @@ import { SearchSheet } from '../search/SearchSheet';
 import { useFilterHits } from '../search/useFilterHits';
 import { largeAirportsNear } from '../config/largeAirports';
 import { useTrailPref } from '../settings/trailPrefs';
+import { useIntroPref } from '../intro/useStartupIntro';
 import { estimateRunway, runwaysOf, sameGuess, type RunwayGuess } from '../airport/runway';
 import { parseMetar } from '../weather/metar';
 import { createMetarClient } from '../weather/metarClient';
@@ -190,6 +191,7 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
   const units = unitsOf(unitSystem);
   const { pro, setPro } = useProMode(AsyncStorage);
   const { trail, setTrail } = useTrailPref(AsyncStorage);
+  const { intro, setIntro } = useIntroPref(AsyncStorage);
   const traffic = useAirportTraffic({ planesRef, airport, routeClient, schedule });
   const rolesRef = traffic.rolesRef;
   // Infó fül: METAR reptér módban (10 percenként), a pálya becslése csak nyitott fülnél, a gépadattal egy ütemben (10 s).
@@ -659,6 +661,8 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
         onProChange={setPro}
         trail={trail}
         onTrailChange={setTrail}
+        intro={intro}
+        onIntroChange={setIntro}
         planeColors={planeColors}
         onPlaneColorsChange={setPlaneColors}
       />

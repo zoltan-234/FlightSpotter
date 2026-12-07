@@ -69,7 +69,16 @@ export function IntroVideo({ onDone }: Props) {
         accessibilityLabel="Indító videó, koppints az átugráshoz"
       >
         {ready && (
-          <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} pointerEvents="none" />
+          <VideoView
+            player={player}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            nativeControls={false}
+            pointerEvents="none"
+            // SurfaceView-val a térkép (szintén natív felület) hidegindításkor a videó fölé kerülhet: a videó nem látszott, de
+            // az érintéseket elnyelte. A TextureView a többi nézettel együtt rajzolódik.
+            surfaceType="textureView"
+          />
         )}
       </Pressable>
     </Animated.View>
