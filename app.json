@@ -2,14 +2,14 @@
   "expo": {
     "name": "FlightSpotter",
     "slug": "flightspotter",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0B0F14",
     "android": {
       "package": "hu.privat.flightradaratc",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#0B0F14",
         "foregroundImage": "./assets/android-icon-foreground.png",

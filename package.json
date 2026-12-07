@@ -1,6 +1,6 @@
 {
   "name": "flightspotter",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "index.ts",
   "dependencies": {
     "@maplibre/maplibre-react-native": "^11.5.1",

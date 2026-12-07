@@ -31,5 +31,5 @@ export default function App() {
 
 const styles = StyleSheet.create({
   // A beállítás betöltéséig (néhány ms) a videó háttérszíne takar, hogy ne villanjon fel a térkép.
-  cover: { backgroundColor: '#0B0F14' },
+  cover: { backgroundColor: '#0B0F14', elevation: 100, zIndex: 100 },
 });

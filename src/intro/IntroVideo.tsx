@@ -86,5 +86,7 @@ export function IntroVideo({ onDone }: Props) {
 }
 
 const styles = StyleSheet.create({
-  bg: { backgroundColor: '#0B0F14' },
+  // Androidon az elevation dönti el a rajzolási és az érintési sorrendet: a kiemelt gombok (rádió, 8) különben a videó
+  // fölé kerülnének, mert a Fabric a köztes nézeteket összevonja, így egy szintre kerülnek a videóval.
+  bg: { backgroundColor: '#0B0F14', elevation: 100, zIndex: 100 },
 });

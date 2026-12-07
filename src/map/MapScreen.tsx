@@ -44,6 +44,7 @@ import { useTheme, useThemedStyles } from '../theme/ThemeProvider';
 import { CompassButton } from './CompassButton';
 import { northStop } from './compass';
 import { LocateButton } from './LocateButton';
+import { bottomLayout } from './bottomLayout';
 import { PlaneLayer } from './PlaneLayer';
 import { RouteLayer } from './RouteLayer';
 import { AirportLayer } from '../airport/AirportLayer';
@@ -252,7 +253,17 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
   /** A reptér panelből látható rész (ha nincs nyitva gép-adatlap). */
   const panelVisible = !airport || sheetOpen ? 0 : padOf(airportStop);
   /** A képernyő alján éppen elfoglalt magasság: lap, reptér panel vagy rádió-buborék. */
-  const bottomUsed = sheetOpen ? sheetVisible : airport ? panelVisible : DOCK_BOTTOM + (dockCollapsed ? DOCK_MINI : DOCK_H);
+  const { dockShown, dockBottom, bottomUsed } = bottomLayout({
+    sheet: !sheetOpen ? 'none' : sheetMode.view === 'open' ? 'open' : 'peek',
+    sheetVisible,
+    airport: !!airport,
+    panelVisible,
+    dockCollapsed,
+    dockBase: DOCK_BOTTOM,
+    dockMini: DOCK_MINI,
+    dockH: DOCK_H,
+    gap: 12,
+  });
 
   const focusAirport = (icao: string, bottom: number, zoom?: number) => {
     const a = findAnyAirport(icao);
@@ -600,11 +611,11 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
         />
       )}
 
-      {!sheetOpen && !airport && (
+      {dockShown && (
         <RadioDock
           radio={radio}
           airport={DEFAULT_AIRPORT}
-          bottom={DOCK_BOTTOM}
+          bottom={dockBottom}
           collapsed={dockCollapsed}
           onCollapsedChange={setDockCollapsed}
         />
