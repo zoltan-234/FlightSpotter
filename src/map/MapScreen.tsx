@@ -256,7 +256,7 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
   const { dockShown, dockBottom, bottomUsed } = bottomLayout({
     sheet: !sheetOpen ? 'none' : sheetMode.view === 'open' ? 'open' : 'peek',
     sheetVisible,
-    airport: !!airport,
+    airport: !airport ? 'none' : airportStop === 'peek' ? 'peek' : 'open',
     panelVisible,
     dockCollapsed,
     dockBase: DOCK_BOTTOM,
