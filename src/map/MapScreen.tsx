@@ -1,4 +1,4 @@
-import { Camera, Map, UserLocation, type CameraRef } from '@maplibre/maplibre-react-native';
+import { Camera, Map, UserLocation, type CameraRef, type MapRef } from '@maplibre/maplibre-react-native';
 import * as Location from 'expo-location';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StatusBar, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -45,6 +45,7 @@ import { CompassButton } from './CompassButton';
 import { northStop } from './compass';
 import { LocateButton } from './LocateButton';
 import { bottomLayout } from './bottomLayout';
+import { useShareCard } from '../share/useShareCard';
 import { PlaneLayer } from './PlaneLayer';
 import { RouteLayer } from './RouteLayer';
 import { AirportLayer } from '../airport/AirportLayer';
@@ -96,6 +97,7 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
   const { theme } = useTheme();
   const styles = useThemedStyles(makeStyles);
   const cameraRef = useRef<CameraRef>(null);
+  const mapRef = useRef<MapRef>(null);
   const [center, setCenter] = useState({ lat: DEFAULT_AIRPORT.lat, lon: DEFAULT_AIRPORT.lon });
   const [viewKm, setViewKm] = useState(60);
   /** A térkép aktuális nagyítása (a reptérválasztáshoz). */
@@ -190,6 +192,22 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
   const { prefs: labels, setPrefs: setLabels } = useLabelPrefs(AsyncStorage);
   const { system: unitSystem, setSystem: setUnitSystem } = useUnitSystem(AsyncStorage);
   const units = unitsOf(unitSystem);
+  // Megosztható kártya: a térkép egy pillanatra a gépre áll, a kép a megosztó menübe megy.
+  const share = useShareCard({
+    selection,
+    units,
+    cameraRef,
+    mapRef,
+    camera: () => ({
+      center: [centerRef.current.lon, centerRef.current.lat],
+      zoom: zoomRef.current ?? START_ZOOM,
+      bearing,
+      pitch,
+      // A térkép alja a nyitott adatlap vagy reptér panel fölött: ezzel a margóval állt, így is áll vissza.
+      padding: { top: 0, left: 0, right: 0, bottom: sheetOpen ? sheetVisible : panelVisible },
+    }),
+    onError: setMessage,
+  });
   const { pro, setPro } = useProMode(AsyncStorage);
   const { trail, setTrail } = useTrailPref(AsyncStorage);
   const { intro, setIntro } = useIntroPref(AsyncStorage);
@@ -377,7 +395,8 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
   };
   // Követő mód: másodpercenként a gépre úsztat, amíg a lap él és a követés nem szünetel.
   useFollowCamera({
-    active: sheetOpen && selection.kind === 'live' && sheetMode.follow === 'on',
+    // Kártyakészítés alatt szünetel: a pillanatképhez a kamera a gépre áll, a követés ne húzza el.
+    active: sheetOpen && selection.kind === 'live' && sheetMode.follow === 'on' && !share.sharing,
     hex: selectedHex,
     planesRef,
     cameraRef,
@@ -412,6 +431,8 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
   return (
     <View style={styles.root}>
       <Map
+        ref={mapRef}
+        onDidFinishRenderingMapFully={share.onMapRendered}
         style={StyleSheet.absoluteFill}
         mapStyle={theme.mapStyle}
         logo={false} // a MapLibre a Beállítások → Adatforrások között szerepel; az ⓘ (térképadat) marad
@@ -629,7 +650,10 @@ export function MapScreen({ credentials, onCredentialsChange }: { credentials: C
         mode={sheetMode}
         onEvent={onSheetEvent}
         onClose={closeSheet}
+        onShare={share.onShare}
+        sharing={share.sharing}
       />
+      {share.element}
 
       <SearchSheet
         visible={searchOpen}

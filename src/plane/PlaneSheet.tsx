@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Animated,
   Image,
   Modal,
@@ -71,6 +72,24 @@ function RouteBar({ route, doubtful }: { route: Route | null | 'loading'; doubtf
   );
 }
 
+/** Megosztás ikon (doboz felfelé mutató nyíllal), rajzolva: nincs ikoncsomag, és emoji helyett. */
+function ShareIcon({ color }: { color: string }) {
+  return (
+    <View style={iconStyles.box} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={[iconStyles.tray, { borderColor: color }]} />
+      <View style={[iconStyles.stem, { backgroundColor: color }]} />
+      <View style={[iconStyles.head, { borderColor: color }]} />
+    </View>
+  );
+}
+
+const iconStyles = StyleSheet.create({
+  box: { width: 20, height: 20 },
+  tray: { position: 'absolute', left: 2, right: 2, bottom: 1, height: 10, borderWidth: 2, borderTopWidth: 0, borderBottomLeftRadius: 3, borderBottomRightRadius: 3 },
+  stem: { position: 'absolute', left: 9, top: 2, width: 2, height: 12, borderRadius: 1 },
+  head: { position: 'absolute', left: 6, top: 2, width: 8, height: 8, borderLeftWidth: 2, borderTopWidth: 2, transform: [{ rotate: '45deg' }] },
+});
+
 export function PlaneSheet(props: {
   selection: Selection;
   height: number;
@@ -82,6 +101,10 @@ export function PlaneSheet(props: {
   units?: Units;
   /** Pro mód: teljes légiforgalmi adatlap; kikapcsolva egyszerű magyar kártyák. */
   pro?: boolean;
+  /** Megosztható kártya készítése; nélküle nincs Megosztás gomb. */
+  onShare?: () => void;
+  /** A kártya épp készül: a gomb helyén állapotjelző. */
+  sharing?: boolean;
 }) {
   const styles = useThemedStyles(makeStyles);
   const pro = props.pro ?? true;
@@ -232,6 +255,21 @@ export function PlaneSheet(props: {
               </Text>
             )}
           </View>
+          {props.onShare &&
+            (props.sharing ? (
+              <View style={styles.close} accessible accessibilityLabel="Kártya készül…" accessibilityLiveRegion="polite">
+                <ActivityIndicator size="small" color={styles.closeText.color} />
+              </View>
+            ) : (
+              <Pressable
+                onPress={props.onShare}
+                accessibilityRole="button"
+                accessibilityLabel="Megosztás"
+                style={({ pressed }) => [styles.close, pressed && styles.pressed]}
+              >
+                <ShareIcon color={styles.closeText.color} />
+              </Pressable>
+            ))}
           <Pressable
             onPress={props.onClose}
             accessibilityRole="button"

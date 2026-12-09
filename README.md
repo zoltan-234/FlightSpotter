@@ -6,7 +6,7 @@
 
 **Élő repülőradar a zsebedben – a környék gépei a térképen, reptéri menetrenddel és időjárással.**
 
-[![Verzió](https://img.shields.io/badge/verzió-1.0.3-3B82F6?style=for-the-badge)](https://github.com/zoltan-234/FlightSpotter/releases/latest)
+[![Verzió](https://img.shields.io/badge/verzió-1.1.0-3B82F6?style=for-the-badge)](https://github.com/zoltan-234/FlightSpotter/releases/latest)
 [![Android](https://img.shields.io/badge/Android-APK-34D399?style=for-the-badge&logo=android&logoColor=white)](https://github.com/zoltan-234/FlightSpotter/releases/latest/download/FlightSpotter.apk)
 [![Licenc](https://img.shields.io/badge/licenc-PolyForm%20Noncommercial-F59E0B?style=for-the-badge)](LICENSE)
 
@@ -44,6 +44,7 @@
 | 🛰️ **Élő gépek** | A környék repülői valós időben, folyamatosan mozogva a térképen. Hívójel, típus és magasság a gép mellett. |
 | 🗼 **Reptéri nézet** | Koppints egy reptérre: érkezők és indulók menetrenddel, kapu, terminál, késés, és hogy melyik gép van épp a levegőben. |
 | 📋 **Gép adatlapja** | Útvonal, magasság, sebesség, emelkedés, fotó a gépről – és egy koppintással követheted is. |
+| 📤 **Megosztás** | Az adatlapról egy gombnyomással kártya készül a gépről (fotó, térkép, útvonal, magasság), és rögtön elküldheted bármelyik üzenetküldőben. |
 | 🧭 **3D nézet** | Döntsd meg a térképet, és a gépek a valódi magasságukban lebegnek. |
 | 🌦️ **Időjárás** | Mostani idő, óránkénti és 7 napos előrejelzés, radarkép, és eső a térképen is. |
 | 📻 **Rádió** | Hallgasd a reptér forgalmát, akár háttérben is. |
@@ -81,6 +82,7 @@ Az app minden kulcsot **ellenőriz**, mielőtt továbbengedne. A kulcsok és az 
 ## 👆 Tippek
 
 - **Koppints egy gépre** az adatlapjáért; a **Követés** gombbal a térkép vele mozog.
+- **Az adatlap tetején a megosztás ikonnal** képet küldhetsz a gépről.
 - **Koppints egy reptér ikonjára** a menetrendért és a reptéri forgalomért.
 - **A felső számra koppintva** látod, honnan jön az adat és mikor frissült.
 - **A felhő ikon** nyitja az időjárást; ott kapcsolhatod be az esőt a térképen.
